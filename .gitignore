@@ -19,4 +19,8 @@ pnpm-debug.log*
 #初期指示
 portfolio_site_specification.md
 
+#ダミーデータ
 dummy/
+
+#公開前
+src/data/drafts/
