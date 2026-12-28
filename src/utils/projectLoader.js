@@ -5,9 +5,10 @@
 /**
  * Viteのimport.meta.globなどで収集された生モジュール群からプロダクト一覧を構築する
  * @param {Record<string, unknown>} rawModules
+ * @param {{ includeHidden?: boolean }} [options]
  * @returns {Array<NormalizedProduct>}
  */
-export function collectProducts(rawModules) {
+export function collectProducts(rawModules, { includeHidden = false } = {}) {
   if (!rawModules || typeof rawModules !== 'object') {
     return [];
   }
@@ -16,6 +17,13 @@ export function collectProducts(rawModules) {
 
   for (const [filePath, loaded] of Object.entries(rawModules)) {
     const data = unwrapJsonModule(loaded);
+
+    // 通常表示では visible: false のプロダクトを除外する。
+    // includeHidden を指定した場合は、管理・検証用途としてすべて読み込む。
+    if (!includeHidden && data && typeof data === 'object' && data.visible === false) {
+      continue;
+    }
+
     const product = normalizeProduct(data, filePath);
     if (!product) {
       continue;
