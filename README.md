@@ -1,6 +1,6 @@
 # ポートフォリオサイト
 
-[portfolio_site_specification.md](./portfolio_site_specification.md) に基づいて構築された、データ駆動型の静的ポートフォリオサイトです。
+データ駆動型の静的ポートフォリオサイトです。
 
 ## 特徴
 
@@ -29,31 +29,6 @@ npm test
 # 動作確認用ダミーデータ（ダミー実績・ダミー画像・ダミー経歴）を一括削除
 npm run clean:dummy
 ```
-
----
-
-## ダミーデータの削除方法
-
-動作確認が終わったら、以下のいずれかでダミーデータをきれいに削除できます。
-
-### 方法1：コマンドで一括削除する（推奨）
-
-```bash
-npm run clean:dummy
-```
-
-以下が自動で実行されます：
-1. `src/data/products/dummy-*.json` を削除
-2. `public/media/dummy-*/` を削除
-3. `src/data/settings.json` を空の初期設定にリセット（上部のダミー通知バナーも非表示になります）
-
-※ `settings.json` をすでに書き換えている場合は、`npm run clean:dummy -- --keep-settings` を実行するとダミープロダクト・ダミー画像だけ削除します。
-
-### 方法2：手動で削除する
-
-1. `src/data/products/` 内の `dummy-*.json` を削除
-2. `public/media/` 内の `dummy-*` フォルダを削除
-3. `src/data/settings.json` をご自身の情報に書き換え（`site.dummyBanner` を `false` に変更）
 
 ---
 
