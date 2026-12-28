@@ -1,0 +1,146 @@
+{
+  "id": "mouse-server",
+  "title": "Mouse Server",
+  "visible": true,
+  "order": 1,
+  "thumbnail": "media/mouse-server.png",
+  "description": "スマートフォンやタブレットからWindows PCを遠隔操作するソフトウェアです。PCをテレビに接続して動画を視聴する際、離れた場所からマウス・キーボード操作や動画の検索、選択、再生などを行えるように開発しました。",
+  "technologies": [
+    "Python",
+    "PySide6",
+    "Flask",
+    "Flask-SocketIO",
+    "JavaScript",
+    "PWA",
+    "Windows API"
+  ],
+  "modules": [
+    {
+      "type": "gallery",
+      "title": "スクリーンショット",
+      "images": [
+        {
+          "src": "media/mouse-server.png",
+          "alt": "Mouse Server",
+          "caption": "PC側の管理画面です。表示されたURLにスマートフォンからアクセスして操作します。"
+        },
+        {
+          "src": "media/mouse-server_01.png",
+          "alt": "Mouse Server 画面 01",
+          "caption": "スマートフォンのタップ位置に合わせてカーソルが移動し、操作位置を黄色で表示します。"
+        },
+        {
+          "src": "media/mouse-server_02.png",
+          "alt": "Mouse Server 画面 02",
+          "caption": "動画サイトでの操作に対応した専用機能を搭載しています。"
+        },
+        {
+          "src": "media/mouse-server_03.png",
+          "alt": "Mouse Server 画面 03",
+          "caption": "スマートフォンのキーボードから、PCへ文字を入力できます。"
+        },
+        {
+          "src": "media/mouse-server_04.png",
+          "alt": "Mouse Server 画面 04",
+          "caption": "管理画面から、設定されているキーアサインを確認できます。"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "title": "制作のきっかけ",
+      "content": "PCをテレビに接続して動画を視聴する際、動画を探したり、再生を操作したりするたびにPCの前まで移動する必要がありました。こうした不便を解消するため、普段使っているスマートフォンをPCの入力デバイスとして活用し、離れた場所から一通りの操作を行える仕組みを考えました。単にマウスやキーボードを代替するだけでなく、動画の検索・選択から再生中の操作まで、視聴に必要な操作をまとめて扱えることを目指しています。"
+    },
+    {
+      "type": "text",
+      "title": "初期開発期間",
+      "content": "約2か月半（実際に使用しながら機能追加や改善を重ねた期間を含みます。）"
+    },
+    {
+      "type": "features",
+      "title": "主な機能",
+      "items": [
+        {
+          "title": "マウス・キーボード操作",
+          "description": "スマートフォンの画面をトラックパッドとして使用し、カーソル移動、クリック、スクロール、ドラッグ、文字入力などを行えます。"
+        },
+        {
+          "title": "YouTubeの遠隔操作",
+          "description": "PCのブラウザに表示したYouTubeをスマートフォンから操作できます。動画の検索や選択、再生・一時停止、再生位置や音量などの調整に対応しています。"
+        },
+        {
+          "title": "動画再生ソフトとの連携",
+          "description": "ブラウザ上の動画だけでなく、PC上の動画再生ソフトにも対応。再生状態や再生位置を取得し、スマートフォンから操作できます。"
+        },
+        {
+          "title": "PWAとしてインストール",
+          "description": "スマートフォンやタブレットのホーム画面に追加し、アプリのように起動して使用できます。アプリストアから専用アプリをインストールする必要はありません。"
+        },
+        {
+          "title": "使用中のアプリに応じた操作",
+          "description": "PCで前面に表示しているアプリを判別し、アプリに応じてキー操作や動画操作の送信先を切り替えます。操作する側が毎回設定を変更する必要を減らしています。"
+        },
+        {
+          "title": "操作ボタンのカスタマイズ",
+          "description": "用途に合わせて操作ボタンを追加・並べ替えできます。操作内容をモジュールとして分離することで、既存の仕組みを大きく変更せずに機能を拡張できる構成にしました。"
+        },
+        {
+          "title": "PC側の状態管理",
+          "description": "専用のデスクトップ画面から接続状況や操作ログ、使用中のアプリなどを確認できます。サーバーの起動や各種設定もPC側から管理できます。"
+        }
+      ]
+    },
+    {
+      "type": "usage",
+      "title": "基本的な使い方",
+      "steps": [
+        {
+          "title": "PCで起動",
+          "description": "Windows PCでMouse Serverを起動し、接続用のサーバーを立ち上げます。"
+        },
+        {
+          "title": "スマートフォンから接続",
+          "description": "同じネットワークに接続したスマートフォンやタブレットで、PC側に表示された接続先URLをブラウザから開きます。"
+        },
+        {
+          "title": "ホーム画面に追加",
+          "description": "ブラウザの共有メニューやインストール機能からホーム画面に追加します。次回以降はホーム画面のアイコンからアプリのように起動できます。"
+        },
+        {
+          "title": "離れた場所から操作",
+          "description": "ホーム画面から起動し、マウス・キーボード操作や動画の検索・再生などをスマートフォンから行います。"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "title": "設計上の工夫",
+      "content": "機能を追加するたびに既存のプログラム全体を変更するのではなく、操作ボタン、ブラウザ連携、Windows側の処理をそれぞれ分けた構成にしています。これにより、対応するアプリや操作方法が増えた場合にも、必要な部分を追加・変更しやすくしています。最初から特定の用途だけに限定せず、今後の機能拡張を見据えて設計しました。"
+    },
+    {
+      "type": "tech-stack",
+      "title": "使用技術",
+      "groups": [],
+      "items": [
+        "Python",
+        "PySide6",
+        "Flask",
+        "Flask-SocketIO",
+        "JavaScript",
+        "PWA",
+        "Windows API"
+      ]
+    },
+    {
+      "type": "links",
+      "title": "関連リンク",
+      "items": [
+        {
+          "label": "https://github.com/Kyo-Suzuki/Mouse_Server",
+          "url": "https://github.com/Kyo-Suzuki/Mouse_Server",
+          "description": "GitHubリポジトリ"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "id": "power-manager",
+  "title": "Power Manager",
+  "visible": true,
+  "order": 3,
+  "thumbnail": "media/power-manager.png",
+  "description": "Windowsの電源操作やスリープ制御を、タスクトレイから手軽に扱える常駐型アプリケーションです。電源操作の予約やスリープからの復帰通知、実行前のアプリ確認など、日常的なPC操作を補助する機能を備えています。",
+  "technologies": [
+    "Python",
+    "PySide6",
+    "Windows API",
+    "PyInstaller"
+  ],
+  "modules": [
+    {
+      "type": "gallery",
+      "title": "スクリーンショット",
+      "images": [
+        {
+          "src": "media/power-manager.png",
+          "alt": "Power Manager",
+          "caption": "タスクトレイからワンクリックで起動できます。ショートカットからの起動にも対応しています。"
+        },
+        {
+          "src": "media/power-manager_01.png",
+          "alt": "Power Manager 画面 01",
+          "caption": "設定画面では、予約タイマーや外部通知の動作を設定できます。"
+        },
+        {
+          "src": "media/power-manager_02.png",
+          "alt": "Power Manager 画面 02",
+          "caption": "シャットダウン時にアプリケーションの起動を検知すると、警告を表示します。"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "title": "制作のきっかけ",
+      "content": "Windows標準の電源操作は選択を間違えることがあり、スリープを一時的に防止する操作にも手間を感じていました。また、遠隔操作でPCを扱う際には、スリープから復帰したことを別の端末から把握したい場面もありました。\n\n以前から同様の機能を持つソフトウェアを使用していましたが、使い勝手に不満があったため、自分の利用環境や操作方法に合わせたアプリケーションを制作することにしました。電源操作やスリープ制御をすぐに呼び出せるよう、タスクトレイに常駐する構成にしています。"
+    },
+    {
+      "type": "text",
+      "title": "初期開発期間",
+      "content": "約1週間"
+    },
+    {
+      "type": "features",
+      "title": "主な機能",
+      "items": [
+        {
+          "title": "よく使う電源操作をすぐに実行",
+          "description": "スリープ・休止状態・シャットダウン・再起動などを、専用パネルからすぐに実行できます。"
+        },
+        {
+          "title": "作業中の自動スリープを防止",
+          "description": "作業中や遠隔操作中など、必要な間だけPCの自動スリープを防止できます。"
+        },
+        {
+          "title": "電源操作を時間指定で予約",
+          "description": "指定した時間や日時に、電源操作を自動で実行できます。"
+        },
+        {
+          "title": "実行前に起動中のアプリを確認",
+          "description": "シャットダウンや再起動の前に起動中のアプリを確認できます。アプリの終了を検知し、すべて終了した後に電源操作を実行します。"
+        },
+        {
+          "title": "スリープから戻ったことを通知",
+          "description": "PCがスリープや休止状態から復帰した際、別の端末に通知を送信します。離れた場所からでもPCの復帰状況を確認できます。"
+        },
+        {
+          "title": "Windowsへのログイン時に自動起動",
+          "description": "Windowsへのログイン時にアプリを自動起動できます。"
+        }
+      ]
+    },
+    {
+      "type": "usage",
+      "title": "基本的な使い方",
+      "steps": [
+        {
+          "title": "アプリを起動して常駐",
+          "description": "実行するとWindowsのタスクトレイに常駐し、アイコンの色で現在の状態を確認できます。"
+        },
+        {
+          "title": "クイックパネルで電源操作・抑止",
+          "description": "トレイアイコンをクリックするか、設定したグローバルショートカットで3×2パネルを開き、電源操作やスリープ抑止を実行します。"
+        },
+        {
+          "title": "詳細設定で予約・復帰通知を管理",
+          "description": "詳細設定画面からタイマー予約や自動起動に加え、復帰通知の送信先とテスト通知を設定できます。"
+        }
+      ]
+    },
+    {
+      "type": "tech-stack",
+      "title": "使用技術",
+      "groups": [],
+      "items": [
+        "Python",
+        "PySide6",
+        "Windows API",
+        "PyInstaller"
+      ]
+    },
+    {
+      "type": "links",
+      "title": "関連リンク",
+      "items": [
+        {
+          "label": "https://github.com/Kyo-Suzuki/Power_Manager",
+          "url": "https://github.com/Kyo-Suzuki/Power_Manager",
+          "description": "GitHubリポジトリ"
+        }
+      ]
+    }
+  ]
+}

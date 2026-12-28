@@ -1,0 +1,110 @@
+{
+  "id": "file-manager",
+  "title": "File Manager",
+  "visible": true,
+  "order": 2,
+  "thumbnail": "media/file-manager.png",
+  "description": "あらかじめ定義した手順に沿って、ファイルやフォルダの操作、設定ファイルの変更などを自動実行するWindows向けデスクトップアプリケーションです。JSON形式のレシピによって複数の処理を組み合わせ、入力値や対象に応じた一連の作業を自動化できます。",
+  "technologies": [
+    "Python",
+    "PySide6",
+    "JSON",
+    "PyInstaller"
+  ],
+  "modules": [
+    {
+      "type": "gallery",
+      "title": "スクリーンショット",
+      "images": [
+        {
+          "src": "media/file-manager.png",
+          "alt": "File Manager",
+          "caption": "レシピの一覧・詳細から、パッチ構成や実行ログまでを一画面で管理できます。"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "title": "制作のきっかけ",
+      "content": "開発作業では、環境の構築や設定変更に伴い、ファイルのコピー・移動、フォルダ構成の調整、設定ファイルの書き換えなど、決まった手順を繰り返す場面があります。こうした作業を毎回手動で行うのは手間がかかるうえ、操作漏れやミスにもつながります。\n\nそこで、複数のファイル操作やテキストの変更を一連の手順として定義し、必要なときにまとめて実行できる仕組みを考えました。処理内容をJSON形式のレシピとして管理することで、対象や入力値を変えながら同じ手順を再利用できる、汎用的なファイル処理エンジンとして制作しました。"
+    },
+    {
+      "type": "text",
+      "title": "初期開発期間",
+      "content": "約2週間"
+    },
+    {
+      "type": "features",
+      "title": "主な機能",
+      "items": [
+        {
+          "title": "ファイル・フォルダ操作の自動化",
+          "description": "ファイルやフォルダのコピー、移動、削除、名前変更に加え、フォルダ構成の同期やテキストファイル内の文字列置換・追記などを組み合わせて実行できます。"
+        },
+        {
+          "title": "JSONレシピによる処理手順の定義",
+          "description": "JSON形式で処理内容や実行順序を定義できます。アプリケーション本体を変更せず、レシピの追加・編集によって新しい処理手順を用意できます。"
+        },
+        {
+          "title": "入力値に応じた柔軟な処理",
+          "description": "実行時に入力した値をファイルパスや置換文字列などに反映できます。同じレシピを異なる対象や設定値で再利用でき、複数の対象を指定して同じ処理を順番に適用することもできます。"
+        },
+        {
+          "title": "実行履歴からの復元",
+          "description": "過去の実行履歴を選択し、その実行で変更されたファイルをバックアップから復元できます。"
+        },
+        {
+          "title": "エラー発生時のロールバック",
+          "description": "処理中にエラーが発生した場合、実行中に行った変更を可能な範囲で取り消します。バックアップがないなどの理由で復元できない場合は、ログに警告を表示します。"
+        }
+      ]
+    },
+    {
+      "type": "usage",
+      "title": "基本的な使い方",
+      "steps": [
+        {
+          "title": "レシピフォルダとレシピを選択",
+          "description": "上部の「開く」ボタンからレシピ（*.json）が保存されているフォルダを選び、一覧から実行したいレシピを選択します。"
+        },
+        {
+          "title": "引数を入力して実行",
+          "description": "レシピに設定された {M}・{S1}・{S2} の入力欄へ値を入力し、「選択したレシピを適用」ボタンから一連の処理を実行します。"
+        },
+        {
+          "title": "必要に応じて履歴から復元",
+          "description": "適用履歴リストから対象の履歴を選択し、「選択した履歴を復元」をクリックすると、その実行で変更されたファイルを復元できます。"
+        }
+      ]
+    },
+    {
+      "type": "code",
+      "title": "レシピ記述例",
+      "description": "入力値をファイルパスやテキスト置換に利用するJSONレシピの基本構造例です。レシピはJSON形式で直接記述・編集します。",
+      "language": "json",
+      "code": "{\n  \"recipe_name\": \"プロジェクト設定の更新\",\n  \"target_root\": \"E:/Projects/Project_{M}\",\n  \"encoding\": \"utf-8\",\n  \"steps\": [\n    {\n      \"action\": \"copy_file\",\n      \"source\": \"E:/Shared/Config/app.ini\",\n      \"destination_relative\": \"Config/app.ini\",\n      \"backup\": true\n    },\n    {\n      \"action\": \"text_replace\",\n      \"target_file\": \"Config/app.ini\",\n      \"regex\": false,\n      \"backup\": true,\n      \"replacements\": [[\"PROJECT_NAME\", \"{S1[1]}\"]]\n    }\n  ]\n}"
+    },
+    {
+      "type": "tech-stack",
+      "title": "使用技術",
+      "groups": [],
+      "items": [
+        "Python",
+        "PySide6",
+        "JSON",
+        "PyInstaller"
+      ]
+    },
+    {
+      "type": "links",
+      "title": "関連リンク",
+      "items": [
+        {
+          "label": "https://github.com/Kyo-Suzuki/File_Manager",
+          "url": "https://github.com/Kyo-Suzuki/File_Manager",
+          "description": "GitHubリポジトリ"
+        }
+      ]
+    }
+  ]
+}

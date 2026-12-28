@@ -1,0 +1,111 @@
+{
+  "id": "my-new-product",
+  "title": "プロダクト名",
+  "order": 10,
+  "thumbnail": "/media/my-new-product/thumbnail.png",
+  "description": "プロダクトの簡単な説明（カードとモーダル上部に表示されます）",
+  "technologies": ["JavaScript", "Python"],
+  "modules": [
+    {
+      "type": "text",
+      "title": "開発の背景",
+      "content": "開発したきっかけや解決したかった課題を記載します。\n\n空行を入れると段落が分かれます。"
+    },
+    {
+      "type": "gallery",
+      "title": "スクリーンショット",
+      "images": [
+        {
+          "src": "/media/my-new-product/images/01.png",
+          "alt": "メイン画面",
+          "caption": "メイン画面のスクリーンショット"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "title": "構成図",
+      "src": "/media/my-new-product/images/diagram.png",
+      "alt": "システム構成図",
+      "caption": "全体の処理フロー"
+    },
+    {
+      "type": "video",
+      "title": "操作デモ動画",
+      "src": "/media/my-new-product/videos/demo.mp4",
+      "poster": "/media/my-new-product/thumbnail.png",
+      "caption": "基本操作のデモ（H.264 MP4推奨）"
+    },
+    {
+      "type": "features",
+      "title": "主な機能",
+      "items": [
+        {
+          "title": "機能名",
+          "description": "機能の説明"
+        }
+      ]
+    },
+    {
+      "type": "usage",
+      "title": "使い方",
+      "steps": [
+        {
+          "title": "ステップ1",
+          "description": "操作手順の説明"
+        }
+      ]
+    },
+    {
+      "type": "tech-stack",
+      "title": "使用技術",
+      "groups": [
+        {
+          "category": "言語・ランタイム",
+          "items": ["Python 3.12"]
+        }
+      ]
+    },
+    {
+      "type": "code",
+      "title": "実装のポイント",
+      "description": "技術的な補足説明",
+      "language": "javascript",
+      "code": "console.log('Hello Portfolio');"
+    },
+    {
+      "type": "image-text",
+      "title": "UIの工夫",
+      "layout": "left",
+      "src": "/media/my-new-product/images/02.png",
+      "alt": "設定画面",
+      "caption": "設定画面の例",
+      "content": "画像とテキストを並べて説明できます。layout は left または right を指定可能です。"
+    },
+    {
+      "type": "links",
+      "title": "関連リンク",
+      "items": [
+        {
+          "label": "GitHub リポジトリ",
+          "url": "https://github.com/username/repo",
+          "description": "ソースコードはこちら"
+        }
+      ]
+    },
+    {
+      "type": "download",
+      "title": "ダウンロード",
+      "items": [
+        {
+          "label": "インストーラー",
+          "url": "https://github.com/username/repo/releases",
+          "version": "v1.0.0",
+          "platform": "Windows",
+          "size": "12 MB",
+          "note": "GitHub Releases ページへ移動します"
+        }
+      ]
+    }
+  ]
+}
